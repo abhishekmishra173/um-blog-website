@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Unified Mentor - UM BLOG
 
-## Getting Started
+A responsive, highly interactive, and beautifully animated blog platform built to fulfill the **"Hard" difficulty level** web development assignment for the Unified Mentor skill journey.
 
-First, run the development server:
+This project transcends basic HTML/CSS by utilizing a modern React framework to deliver a seamless, single-page-application experience with a custom "Slate & Sky" UI theme, smooth animations, and advanced interactivity.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Key Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+* **Modern Aesthetic:** Features a custom "Dim Slate" theme with Sky Blue accents and a vibrant, animated sunset gradient (Pink to Yellow) for main typography.
+* **Dynamic Article Navigation:** Users can seamlessly switch between the main feed and individual full-length articles without page reloads.
+* **Interactive Discussion Board:** A fully functional, state-driven comment section where users can submit their names and thoughts on individual posts.
+* **Real-Time Search:** An integrated search bar that instantly filters the blog feed by post title or category.
+* **Social Amplification:** Dynamic sharing buttons that allow users to share specific articles directly to Twitter, LinkedIn, or GitHub.
+* **Micro-Interactions:** Built with Framer Motion to provide premium tactile feedback (hover lifts, tap compressions, and smooth entrance transitions).
+* **Fully Responsive:** Fluid grid layouts that adapt perfectly from mobile screens to ultrawide desktop monitors.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* **Framework:** Next.js (App Router) / React
+* **Styling:** Tailwind CSS
+* **Animations:** Framer Motion & Custom CSS Keyframes
+* **Icons:** Lucide-React
 
-## Learn More
+## 🚀 Getting Started
 
-To learn more about Next.js, take a look at the following resources:
+Follow these instructions to set up and run the project locally on your machine.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Prerequisites
+Make sure you have Node.js installed (v18 or higher recommended).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Installation Steps
 
-## Deploy on Vercel
+1. **Initialize the Project**
+   If you haven't already created the Next.js app:
+   ```bash
+   npx create-next-app@latest blog-platform
+   cd blog-platform
+   ```
+   *(Select **Yes** for App Router, Tailwind CSS, and the `src/` directory).*
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. **Install Dependencies**
+   Install the required libraries for icons and animations:
+   ```bash
+   npm install lucide-react framer-motion
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. **Configure the Theme**
+   Ensure your `tailwind.config.js` is set up with the custom color palette:
+   ```javascript
+   module.exports = {
+     content: ["./src/**/*.{js,jsx,ts,tsx}"],
+     theme: {
+       extend: {
+         colors: {
+           dimBg: "#15171E",       
+           dimCard: "#222531",     
+           dimText: "#F8FAFC",     
+           dimMuted: "#94A3B8",    
+           dimAccent: "#38BDF8",   
+           gradPink: "#FF0078",
+           gradYellow: "#F6EFA7",   
+         },
+       },
+     },
+     plugins: [],
+   }
+   ```
+
+4. **Add the Gradient Animation (Safari Fix)**
+   Clear everything out of your `src/app/globals.css` and paste this to ensure the animated gradient works across all browsers:
+   ```css
+   @tailwind base;
+   @tailwind components;
+   @tailwind utilities;
+
+   .animate-text-gradient {
+     background: linear-gradient(to right, #FF0078, #F6EFA7, #FF0078);
+     background-size: 200% auto;
+     color: transparent;
+     -webkit-text-fill-color: transparent;
+     -webkit-background-clip: text;
+     background-clip: text;
+     display: inline-block; 
+     animation: shine 5s linear infinite;
+   }
+
+   @keyframes shine {
+     0% { background-position: 0% 50%; }
+     100% { background-position: 200% 50%; }
+   }
+   ```
+
+5. **Run the Development Server**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser to view the blog.
+
+## 📋 Unified Mentor Assignment Checklist
+
+This project successfully fulfills all requirements outlined in the objective brief:
+
+- [x] **Project Structure:** Organized inside the modern Next.js `src/app` directory.
+- [x] **Blog Layout:** Clean, visually appealing UI focusing on typography, colors, and aesthetics (Glassmorphism, Slate & Sky theme).
+- [x] **Blog Posts:** Contains 3 distinct posts, each with a Title, Content, Date, and relevant Image.
+- [x] **Navigation:** Menu implemented allowing users to switch between the feed and individual articles.
+- [x] **Comment Section:** JavaScript-handled submission allowing users to leave names and messages.
+- [x] **Responsiveness:** Optimized for mobile and desktop using CSS Grid and Tailwind media queries.
+- [x] **Extra Features (Optional):** Implemented a Search Bar, Social Media sharing, and Categories/Tags.
+- [x] **Documentation:** Code is structured clearly, and this README serves as the project documentation.
+
+## 📝 Author
+Developed for the Unified Mentor learning track.
